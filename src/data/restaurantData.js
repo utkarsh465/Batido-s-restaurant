@@ -514,10 +514,10 @@ export const INITIAL_CART_ITEMS = [
 ];
 
 export const PHILOSOPHY_STATS = [
-  { value: '14+', label: 'Years of Craft' },
-  { value: '30+', label: 'Partner Farms' },
-  { value: '120k', label: 'Happy Guests' },
-  { value: '2×', label: 'Michelin Guide' },
+  { value: '14+', label: 'Years Experience' },
+  { value: '30+', label: 'Local Farms' },
+  { value: '120k', label: 'Happy Customers' },
+  { value: '4.9★', label: 'Guest Rating' },
 ];
 
 export const EXPERIENCES = [

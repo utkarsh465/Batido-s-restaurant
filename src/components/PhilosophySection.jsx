@@ -11,21 +11,19 @@ export function PhilosophySection() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-6">
           <span className="text-[11px] text-primary uppercase tracking-[0.18em] font-bold">
-            Atelier Manifesto
+            About Us
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface leading-tight tracking-tight">
-            The Marriage of Heritage Fire &amp; Modern Gastronomy
+            Fresh Food, Real Taste &amp; Warm Hospitality
           </h2>
           <p className="text-[15px] text-on-surface-variant leading-relaxed">
-            At Batido&apos;s, we believe dining is not merely sustenance—it is theater, sensory
-            reconnection, and a tribute to genuine regional craft. We partner with over 30 family
-            farms across Bihar, Punjab and coastal India to source heirloom spices, fresh A2
-            dairy, and crisp seasonal produce.
+            At Batido&apos;s, we believe good food brings families and friends together. We buy
+            fresh spices, pure milk and butter, and daily vegetables from over 30 local farms
+            across Bihar, Punjab, and all over India.
           </p>
           <p className="text-[15px] text-on-surface-variant leading-relaxed">
-            Every naan dough is slow-fermented for 48 hours and hand-stretched onto blazing
-            clay tandoor walls over seasoned hardwood embers to lock in moisture and impart
-            signature smoky char.
+            Our naan dough is prepared fresh and baked hot inside a real clay tandoor over
+            glowing charcoal, giving every dish a soft texture and delicious smoky flavour.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
             {PHILOSOPHY_STATS.map((stat) => (
@@ -56,18 +54,18 @@ export function PhilosophySection() {
               </div>
               <div className="p-5 rounded-2xl bg-surface-container-lowest shadow-sm space-y-1.5 border border-surface-container/60">
                 <Recycle className="w-5 h-5 text-primary" />
-                <p className="text-base font-semibold text-on-surface">Fire &amp; Stone</p>
+                <p className="text-base font-semibold text-on-surface">Real Charcoal Cooking</p>
                 <p className="text-[13px] text-on-surface-variant leading-relaxed">
-                  Live ember grilling without gas shortcuts.
+                  Authentic smoky taste grilled fresh on hot charcoal.
                 </p>
               </div>
             </div>
             <div className="space-y-4 pt-8">
               <div className="p-5 rounded-2xl bg-primary text-on-primary shadow-sm space-y-1.5">
                 <Leaf className="w-5 h-5" />
-                <p className="text-base font-semibold">Zero-Waste Prep</p>
+                <p className="text-base font-semibold">Fresh &amp; Clean Kitchen</p>
                 <p className="text-[13px] opacity-90 leading-relaxed">
-                  Whole-animal culinary butchery &amp; compost loops.
+                  Prepared fresh every day with care and minimal waste.
                 </p>
               </div>
               <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-surface-container shadow-md">
