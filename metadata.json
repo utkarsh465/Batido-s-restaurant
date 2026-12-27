@@ -1,0 +1,6 @@
+{
+  "name": "The Urban Plate",
+  "description": "Premium multi-cuisine dining experience featuring seasonal hearth-fired courses, wood-fired artisanal pizzas, chef's tasting flights, online ordering, and instant table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
