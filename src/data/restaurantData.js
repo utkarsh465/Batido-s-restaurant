@@ -489,29 +489,7 @@ export const DISHES = [
   },
 ];
 
-export const INITIAL_CART_ITEMS = [
-  {
-    dishId: 1,
-    name: 'Old Delhi Butter Chicken',
-    price: 380,
-    quantity: 1,
-    image: DISHES[0].image,
-  },
-  {
-    dishId: 2,
-    name: 'Smoky Paneer Tikka Angara',
-    price: 320,
-    quantity: 1,
-    image: DISHES[1].image,
-  },
-  {
-    dishId: 15,
-    name: 'Garlic Butter Naan Basket',
-    price: 160,
-    quantity: 1,
-    image: null,
-  },
-];
+export const INITIAL_CART_ITEMS = [];
 
 export const PHILOSOPHY_STATS = [
   { value: '14+', label: 'Years Experience' },
