@@ -60,7 +60,7 @@ export default function App() {
   );
 
   const [activeCategory, setActiveCategory] = useState('all');
-  const [activeSection, setActiveSection] = useState('menu-catalog');
+  const [activeSection, setActiveSection] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const [selectedDish, setSelectedDish] = useState(null);
@@ -69,6 +69,8 @@ export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimerRef = useRef(null);
+  const navLockRef = useRef(null);
+  const navCorrectionTimerRef = useRef(null);
 
   useEffect(() => {
     const onQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -104,24 +106,68 @@ export default function App() {
   }, [orders]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    let rafId = null;
+
+    const getHeaderHeight = () =>
+      document.querySelector('header')?.getBoundingClientRect().height ?? 80;
+
+    const updateActiveSection = () => {
+      rafId = null;
+      if (navLockRef.current) return;
+
+      const headerHeight = getHeaderHeight();
+      const probeY = window.scrollY + headerHeight + 120;
+      const docBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+
+      if (docBottom) {
+        setActiveSection(SECTION_IDS[SECTION_IDS.length - 1]);
+        return;
+      }
+
+      let current = '';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= probeY) {
+          current = id;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
 
-    return () => observer.disconnect();
+    const cancelNavLock = () => {
+      if (navLockRef.current !== null) {
+        window.clearTimeout(navLockRef.current);
+        navLockRef.current = null;
+      }
+      if (navCorrectionTimerRef.current !== null) {
+        window.clearTimeout(navCorrectionTimerRef.current);
+        navCorrectionTimerRef.current = null;
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('wheel', cancelNavLock, { passive: true });
+    window.addEventListener('touchstart', cancelNavLock, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      cancelNavLock();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('wheel', cancelNavLock);
+      window.removeEventListener('touchstart', cancelNavLock);
+    };
   }, []);
 
   useEffect(() => {
@@ -145,9 +191,40 @@ export default function App() {
 
   const scrollToSection = useCallback((sectionId) => {
     const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+
+    if (navLockRef.current !== null) {
+      window.clearTimeout(navLockRef.current);
     }
+    if (navCorrectionTimerRef.current !== null) {
+      window.clearTimeout(navCorrectionTimerRef.current);
+    }
+
+    const computeTargetTop = () => {
+      if (sectionId === 'hero-section') return 0;
+      const headerHeight =
+        document.querySelector('header')?.getBoundingClientRect().height ?? 80;
+      return Math.max(
+        0,
+        el.getBoundingClientRect().top + window.scrollY - headerHeight
+      );
+    };
+
+    setActiveSection(sectionId === 'hero-section' ? '' : sectionId);
+    window.scrollTo({ top: computeTargetTop(), behavior: 'smooth' });
+
+    // Re-align once if images expanding above shifted the section during smooth scroll
+    navCorrectionTimerRef.current = window.setTimeout(() => {
+      navCorrectionTimerRef.current = null;
+      const exactTop = computeTargetTop();
+      if (Math.abs(window.scrollY - exactTop) > 12) {
+        window.scrollTo({ top: exactTop, behavior: 'smooth' });
+      }
+    }, 550);
+
+    navLockRef.current = window.setTimeout(() => {
+      navLockRef.current = null;
+    }, 1000);
   }, []);
 
   const handleAddToCart = useCallback(
@@ -310,7 +387,7 @@ export default function App() {
 
         <GallerySection />
 
-        <ReviewsSection />
+        <ReviewsSection onShowToast={showToast} />
 
         <ReservationSection
           preset={reservationPreset}
@@ -318,7 +395,10 @@ export default function App() {
         />
       </main>
 
-      <Footer onNavigate={scrollToSection} onShowToast={showToast} />
+      <Footer
+        onNavigate={scrollToSection}
+        onShowToast={showToast}
+      />
 
       <DishModal
         dish={selectedDish}

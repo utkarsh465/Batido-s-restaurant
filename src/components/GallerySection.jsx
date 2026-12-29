@@ -67,25 +67,13 @@ export function GallerySection() {
                 className="relative aspect-[16/9] md:aspect-auto md:h-[290px] w-full rounded-2xl overflow-hidden shadow-sm group bg-surface-container text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 aria-label={`View ${item.title} full size`}
               >
-                {item.rotate90 ? (
-                  <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                    <div className="relative aspect-[16/9] min-w-full min-h-full shrink-0 group-hover:scale-105 transition-transform duration-500">
-                      <ResilientImage
-                        src={item.image}
-                        alt={item.alt}
-                        fallbackLabel={item.title}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 w-[56.25%] h-[177.78%] max-w-none object-cover"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <ResilientImage
-                    src={item.image}
-                    alt={item.alt}
-                    fallbackLabel={item.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                )}
+                <ResilientImage
+                  src={item.image}
+                  alt={item.alt}
+                  fallbackLabel={item.title}
+                  loading="eager"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/15 to-transparent flex flex-col justify-end p-5 text-white opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300">
                   <p className="text-base font-semibold">{item.title}</p>
                   <p className="text-xs text-surface-dim mt-0.5 line-clamp-2">{item.caption}</p>
@@ -106,6 +94,7 @@ export function GallerySection() {
                 src={GALLERY_ITEMS[2].image}
                 alt={GALLERY_ITEMS[2].alt}
                 fallbackLabel={GALLERY_ITEMS[2].title}
+                loading="eager"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/15 to-transparent flex flex-col justify-end p-5 text-white opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300">
@@ -137,6 +126,7 @@ export function GallerySection() {
                         src={item.image}
                         alt={item.alt}
                         fallbackLabel={item.title}
+                        loading="eager"
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/15 to-transparent flex flex-col justify-end p-5 text-white opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300">
@@ -209,23 +199,14 @@ export function GallerySection() {
             className="max-w-4xl w-full space-y-4 text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            {activeItem.rotate90 ? (
-              <div className="relative aspect-[16/9] w-full max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-2xl bg-black/30">
-                <ResilientImage
-                  src={activeItem.image}
-                  alt={activeItem.alt}
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 w-[56.25%] h-[177.78%] max-w-none object-cover"
-                />
-              </div>
-            ) : (
-              <div className="rounded-2xl overflow-hidden shadow-2xl max-h-[72vh] bg-black/30">
-                <ResilientImage
-                  src={activeItem.image}
-                  alt={activeItem.alt}
-                  className="w-full h-full max-h-[72vh] object-contain mx-auto"
-                />
-              </div>
-            )}
+            <div className="rounded-2xl overflow-hidden shadow-2xl max-h-[72vh] bg-black/30">
+              <ResilientImage
+                src={activeItem.image}
+                alt={activeItem.alt}
+                loading="eager"
+                className="w-full h-full max-h-[72vh] object-contain mx-auto"
+              />
+            </div>
             <div className="text-white space-y-1">
               <h3 className="font-display text-2xl font-semibold">{activeItem.title}</h3>
               <p className="text-sm text-surface-dim max-w-xl mx-auto">{activeItem.caption}</p>

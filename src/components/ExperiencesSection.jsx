@@ -74,10 +74,10 @@ export function ExperiencesSection({ onSelectExperience }) {
                   <button
                     type="button"
                     onClick={() => onSelectExperience(exp)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ease-out whitespace-nowrap shrink-0 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                       isPrimaryCta
-                        ? 'bg-primary text-on-primary hover:bg-primary-container'
-                        : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
+                        ? 'bg-primary text-on-primary hover:bg-primary-container hover:shadow-primary/25'
+                        : 'bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary hover:shadow-primary/25'
                     }`}
                   >
                     {exp.ctaLabel}

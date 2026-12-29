@@ -13,7 +13,7 @@ export function ChefSpotlight({ onReserveCounter }) {
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-4 left-4 right-4 bg-inverse-surface/85 backdrop-blur-md p-4 rounded-xl text-surface-bright">
-            <p className="text-lg font-semibold leading-tight">Chef Julien Blanc</p>
+            <p className="text-lg font-semibold leading-tight">Chef Maharaj ji Halwai</p>
             <p className="text-xs sm:text-[13px] text-surface-dim mt-0.5">
               Executive Chef &amp; Culinary Co-Founder
             </p>

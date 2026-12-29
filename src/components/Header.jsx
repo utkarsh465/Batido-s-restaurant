@@ -77,15 +77,15 @@ export function Header({
         </nav>
 
         {/* Right Action Cluster */}
-        <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <a
             href="https://wa.me/?text=Hello%20Batido%27s%2C%20I%20would%20like%20to%20place%20an%20order."
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors shadow-sm whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors shadow-sm whitespace-nowrap shrink-0"
           >
             <MessageCircle className="w-4 h-4 text-primary" />
-            <span className="hidden lg:inline">WhatsApp Order</span>
+            <span>WhatsApp Order</span>
           </a>
 
           <button
@@ -155,15 +155,17 @@ export function Header({
               );
             })}
           </div>
-          <a
-            href="https://wa.me/?text=Hello%20Batido%27s%2C%20I%20would%20like%20to%20place%20an%20order."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sm:hidden mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors"
-          >
-            <MessageCircle className="w-4 h-4 text-primary" />
-            WhatsApp Order
-          </a>
+          <div className="sm:hidden flex flex-col gap-2 pt-2">
+            <a
+              href="https://wa.me/?text=Hello%20Batido%27s%2C%20I%20would%20like%20to%20place%20an%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-primary" />
+              WhatsApp Order
+            </a>
+          </div>
         </div>
       )}
     </header>
